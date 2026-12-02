@@ -30,7 +30,7 @@ function AiMessage({ text }: { text: string }) {
           </span>
           <span className="flex flex-col min-w-0 leading-tight">
             <span className="text-sm font-bold text-ink truncate">RESUME.pdf</span>
-            <span className="text-[11px] text-muted">PDF · Tap to preview</span>
+            <span className="text-[11px] text-muted">PDF — Tap to preview</span>
           </span>
           <span className="ml-auto text-muted group-hover:text-accent transition-colors shrink-0">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -90,33 +90,33 @@ function RobotHead({
         </defs>
 
         <g className="bot">
-          {/* Straight Vertical Antenna Stem — Pure Solid Orange */}
-          <line x1="12.0" y1="16.0" x2="12.0" y2="9.0" stroke="#ff5500" strokeWidth="1.6" strokeLinecap="round" />
+          {/* Straight Vertical Antenna Stem — Portfolio Crimson */}
+          <line x1="12.0" y1="16.0" x2="12.0" y2="9.0" stroke="#d91e18" strokeWidth="1.6" strokeLinecap="round" />
 
-          {/* Upright Heart Icon — Pure Solid Orange */}
+          {/* Upright Heart Icon — Portfolio Crimson */}
           <g transform="translate(12.0, 8.1) scale(0.8)">
             <path
               className="bot-heart"
               d="M 0 2.2 C 0 2.2 -3.5 -0.5 -3.5 -2.2 C -3.5 -3.6 -1.8 -4.3 -0.4 -3.2 L 0 -2.8 L 0.4 -3.2 C 1.8 -4.3 3.5 -3.6 3.5 -2.2 C 3.5 -0.5 0 2.2 0 2.2 Z"
-              fill="#ff5500"
+              fill="#d91e18"
             />
           </g>
 
-          {/* Left Ear — 3 Bars (Pure Solid Orange, overlapping inside head) */}
-          <rect x="4.2" y="19.3" width="5.0" height="3.0" rx="0.6" fill="#ff5500" />
-          <rect x="5.6" y="18.2" width="4.2" height="5.2" rx="0.6" fill="#ff5500" />
-          <rect x="7.2" y="17.05" width="3.5" height="7.5" rx="0.6" fill="#ff5500" />
+          {/* Left Ear — 3 Bars (Portfolio Crimson, overlapping inside head) */}
+          <rect x="4.2" y="19.3" width="5.0" height="3.0" rx="0.6" fill="#d91e18" />
+          <rect x="5.6" y="18.2" width="4.2" height="5.2" rx="0.6" fill="#d91e18" />
+          <rect x="7.2" y="17.05" width="3.5" height="7.5" rx="0.6" fill="#d91e18" />
 
-          {/* Right Ear — 3 Bars (Pure Solid Orange, overlapping inside head) */}
-          <rect x="29.3" y="17.05" width="3.5" height="7.5" rx="0.6" fill="#ff5500" />
-          <rect x="30.2" y="18.2" width="4.2" height="5.2" rx="0.6" fill="#ff5500" />
-          <rect x="30.8" y="19.3" width="5.0" height="3.0" rx="0.6" fill="#ff5500" />
+          {/* Right Ear — 3 Bars (Portfolio Crimson, overlapping inside head) */}
+          <rect x="29.3" y="17.05" width="3.5" height="7.5" rx="0.6" fill="#d91e18" />
+          <rect x="30.2" y="18.2" width="4.2" height="5.2" rx="0.6" fill="#d91e18" />
+          <rect x="30.8" y="19.3" width="5.0" height="3.0" rx="0.6" fill="#d91e18" />
 
           {/* Short, Wide & Compact Speech Tail at bottom */}
-          <path d="M10.5 27.5 L8.5 32.5 Q15 31 19.5 29.5 Z" fill="#ff5500" />
+          <path d="M10.5 27.5 L8.5 32.5 Q15 31 19.5 29.5 Z" fill="#d91e18" />
 
-          {/* Main Orange Head Ellipse — Pure Solid Orange */}
-          <ellipse cx="20" cy="20.8" rx="12" ry="11" fill="#ff5500" />
+          {/* Main Head Ellipse — Portfolio Crimson */}
+          <ellipse cx="20" cy="20.8" rx="12" ry="11" fill="#d91e18" />
 
           {/* Crisp White Eyes */}
           {isThinking ? (

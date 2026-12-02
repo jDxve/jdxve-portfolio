@@ -1,20 +1,37 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Orbitron } from "next/font/google";
+import { Anton, Space_Grotesk, JetBrains_Mono, Caveat } from "next/font/google";
 import "./globals.css";
+
+const anton = Anton({
+  weight: "400",
+  variable: "--font-anton",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const caveat = Caveat({
+  weight: ["600", "700"],
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "jDxve | John Dave B. Bañas",
-  description: "Mobile & Full-Stack Developer — Flutter, Kotlin, and NestJS. Clean code. Clean architecture.",
+  title: "jDxve® — John Dave B. Bañas | Mobile & Full-Stack Engineer",
+  description:
+    "Mobile & Full-Stack Developer specializing in Flutter, Kotlin, NestJS, and AWS. Clean code, clean architecture, and production systems.",
 };
 
 export default function RootLayout({
@@ -25,9 +42,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${orbitron.variable} h-full antialiased scroll-smooth`}
+      className={`${anton.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${caveat.variable} antialiased scroll-smooth overflow-x-clip`}
     >
-      <body className="min-h-full flex flex-col bg-surface text-ink font-sans overflow-x-hidden selection:bg-accent selection:text-white">
+      <body className="min-h-screen flex flex-col bg-surface text-ink font-sans overflow-x-clip selection:bg-accent selection:text-white">
         {children}
       </body>
     </html>

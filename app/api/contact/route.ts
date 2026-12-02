@@ -65,7 +65,7 @@ export async function POST(req: Request) {
       <h2 style="margin:0 0 16px;font-size:18px">${escapeHtml(heading)}</h2>
       <table style="width:100%;border-collapse:collapse;font-size:14px">
         <tr><td style="padding:6px 0;color:#6b6b6b;width:88px">From</td><td style="padding:6px 0">${escapeHtml(name)}</td></tr>
-        <tr><td style="padding:6px 0;color:#6b6b6b">Email</td><td style="padding:6px 0"><a href="mailto:${escapeHtml(email)}" style="color:#ff5500;text-decoration:none">${escapeHtml(email)}</a></td></tr>
+        <tr><td style="padding:6px 0;color:#6b6b6b">Email</td><td style="padding:6px 0"><a href="mailto:${escapeHtml(email)}" style="color:#d91e18;text-decoration:none">${escapeHtml(email)}</a></td></tr>
       </table>
       <div style="margin:16px 0;padding:16px;background:#f4f4f4;border-radius:8px;font-size:14px;line-height:1.6;white-space:pre-wrap">${escapeHtml(message)}</div>
       <p style="font-size:12px;color:#6b6b6b;margin:0">Sent from your portfolio contact form.</p>

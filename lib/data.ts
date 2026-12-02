@@ -21,7 +21,7 @@ export const projects = [
     id: "02",
     title: "outbox",
     subtitle: "Offline Mutation Queue for Flutter",
-    role: "Author · Open Source Package",
+    role: "Author / Open Source Package",
     context: "Published Dart package",
     year: "2026",
     award: null,
@@ -92,8 +92,8 @@ export const projects = [
 
 export const experiences = [
   {
-    role: "Freelance Mobile & Full-Stack Developer",
-    company: "US-Based Private Client",
+    role: "Sole Mobile & Full-Stack Developer (Freelance)",
+    company: "US-BASED PRIVATE CLIENT",
     project: null,
     period: "Oct 2026 – Present",
     bullets: [
@@ -110,7 +110,7 @@ export const experiences = [
   },
   {
     role: "Mobile & Full-Stack Developer (Contract)",
-    company: "LCC Group of Companies / LionTech Shared Services Inc.",
+    company: "LIONTECH / LCC GROUP OF COMPANIES",
     project: null,
     period: "Jul 2026 – Nov 2026",
     bullets: [

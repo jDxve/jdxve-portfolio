@@ -1,211 +1,611 @@
+"use client";
+
 import Image from "next/image";
+import {
+  ArrowUpRight,
+  Lock,
+  MonitorSmartphone,
+  Database,
+} from "lucide-react";
 import { projects, experiences } from "@/lib/data";
-import SectionHeader from "@/components/layout/SectionHeader";
+import MotionReveal from "@/components/ui/MotionReveal";
+import Tilt3DCard from "@/components/ui/Tilt3DCard";
 
-// GitHub repo octicon (book)
-function RepoIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 16 16" width={size} height={size} fill="currentColor">
-      <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" />
-    </svg>
-  );
-}
+type RoleImpactMeta = {
+  num: string;
+  badge: string;
+  active: boolean;
+  metrics: { value: string; label: string }[];
+};
 
-// GitHub organization octicon (building)
-function OrgIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 16 16" width={size} height={size} fill="currentColor">
-      <path d="M1.75 16A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0h8.5C11.216 0 12 .784 12 1.75v12.5c0 .085-.006.168-.018.25h2.268a.25.25 0 0 0 .25-.25V8.285a.25.25 0 0 0-.111-.208l-1.055-.703a.75.75 0 1 1 .832-1.248l1.055.703c.487.325.779.871.779 1.456v5.965A1.75 1.75 0 0 1 14.25 16h-3.5a.766.766 0 0 1-.197-.026c-.099.017-.2.026-.303.026h-3a.75.75 0 0 1-.75-.75V14h-1v1.25a.75.75 0 0 1-.75.75Zm-.25-1.75c0 .138.112.25.25.25H4v-1.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 .75.75v1.25h2.25a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25ZM3.75 6h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 3.75A.75.75 0 0 1 3.75 3h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 3.75Zm4 3A.75.75 0 0 1 7.75 6h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 7 6.75ZM7.75 3h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM3 9.75A.75.75 0 0 1 3.75 9h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 3 9.75ZM7.75 9h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5Z" />
-    </svg>
-  );
-}
+const ROLE_META: RoleImpactMeta[] = [
+  {
+    num: "01",
+    badge: "CURRENT / SOLE DEVELOPER",
+    active: true,
+    metrics: [
+      { value: "100%", label: "Solo Ownership" },
+      { value: "AWS", label: "S3 / EC2 / SES" },
+      { value: "US", label: "Under UAT" },
+    ],
+  },
+  {
+    num: "02",
+    badge: "CONTRACT / ENTERPRISE",
+    active: false,
+    metrics: [
+      { value: "100+", label: "Daily Retail Staff" },
+      { value: "10+", label: "Store Locations" },
+      { value: "OTA", label: "Automated CI/CD" },
+    ],
+  },
+  {
+    num: "03",
+    badge: "INTERNSHIP / BACKEND LEAD",
+    active: false,
+    metrics: [
+      { value: "11", label: "Prod Modules" },
+      { value: "3-DEV", label: "Code Reviews" },
+      { value: "RBAC", label: "Jest & Supertest" },
+    ],
+  },
+];
 
-function ArrowIcon({ size = 15 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-      <path d="M7 17 17 7M9 7h8v8" />
-    </svg>
-  );
-}
+type PosterVariant = "ribbon" | "stamp" | "rings" | "matrix" | "circle";
 
-// Terminal/server octicon for on-prem / system projects
-function ServerIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
-      <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
-      <line x1="6" x2="6.01" y1="6" y2="6" />
-      <line x1="6" x2="6.01" y1="18" y2="18" />
-    </svg>
-  );
-}
+const PROJ_VARIANTS: Record<string, { variant: PosterVariant; stamp: string }> = {
+  "01": { variant: "ribbon", stamp: "POS" },
+  "02": { variant: "stamp", stamp: "OSS" },
+  "03": { variant: "circle", stamp: "1ST" },
+  "04": { variant: "rings", stamp: "UAT" },
+  "05": { variant: "matrix", stamp: "APP" },
+};
 
-// Logo tile + vertical connector line down the list
-function Rail({ children, last }: { children: React.ReactNode; last: boolean }) {
+function DotMatrix({ className = "" }: { className?: string }) {
   return (
-    <div className="flex flex-col items-center shrink-0">
-      <div className="relative grid place-items-center w-10 h-10 sm:w-12 sm:h-12 rounded-lg border border-line bg-surface overflow-hidden text-muted shrink-0">
-        {children}
-      </div>
-      {!last && <span className="w-px flex-1 bg-line mt-2" />}
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none select-none grid grid-cols-5 gap-1.5 opacity-30 ${className}`}
+    >
+      {Array.from({ length: 20 }).map((_, i) => (
+        <span key={i} className="w-[3px] h-[3px] rounded-full bg-ink/50" />
+      ))}
     </div>
   );
 }
 
-// Skills rendered as bordered pills — matching the Tech Stack section
-function SkillLine({ tags }: { tags: string[] }) {
+function ConcentricRings({ className = "" }: { className?: string }) {
   return (
-    <div className="mt-4 sm:mt-5 flex flex-wrap gap-1.5 sm:gap-2">
-      {tags.map((tag) => (
-        <span
-          key={tag}
-          className="rounded-md border border-line-strong px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-muted hover:border-accent hover:text-accent transition-colors cursor-default whitespace-nowrap"
-        >
-          {tag}
-        </span>
-      ))}
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <circle cx="60" cy="60" r="54" stroke="#D91E18" strokeWidth="1" opacity="0.5" />
+      <circle cx="60" cy="60" r="42" stroke="#D91E18" strokeWidth="1" opacity="0.4" />
+      <circle cx="60" cy="60" r="30" stroke="#D91E18" strokeWidth="1" opacity="0.35" />
+      <circle cx="60" cy="60" r="18" stroke="#D91E18" strokeWidth="1" opacity="0.3" />
+    </svg>
+  );
+}
+
+function StampCircle({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none select-none w-11 h-11 rounded-full border border-accent/65 flex items-center justify-center ${className}`}
+    >
+      <span className="font-mono text-[8px] font-bold tracking-[0.14em] uppercase text-accent">
+        {text}
+      </span>
     </div>
   );
 }
 
 export default function WorkSection() {
   return (
-    <section id="work" className="relative z-10 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-12 pt-14 md:pt-20 pb-14 md:pb-20 scroll-mt-16">
-      {/* Experience */}
-      <div id="experience" className="scroll-mt-20">
-        <SectionHeader eyebrow="Professional" title="Experience" count={String(experiences.length).padStart(2, "0")} />
+    <>
+      {/* ==================== 03 WORK EXPERIENCE (Unified Open Swiss Editorial Index) ==================== */}
+      <section
+        id="experience"
+        className="relative z-10 border-b border-line scroll-mt-20"
+      >
+        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 py-16 sm:py-24">
+          {/* Top dot-leader line matching 04 Selected Projects */}
+          <div className="flex items-center gap-4 mb-8 sm:mb-10">
+            <span className="font-mono text-[11px] tracking-[0.18em] text-faint tabular">
+              03
+            </span>
+            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-ink">
+              Work Experience
+            </span>
+            <span
+              aria-hidden="true"
+              className="flex-1 border-b border-dotted border-ink/30"
+            />
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-faint tabular">
+              2026 — PRESENT / 0{experiences.length} ROLES
+            </span>
+          </div>
 
-        <div className="flex flex-col">
-          {experiences.map((exp, i) => {
-            const last = i === experiences.length - 1;
-            return (
-              <article key={`${exp.company}-${exp.role}`} className="flex gap-3.5 sm:gap-5">
-                <Rail last={last}>
-                  <OrgIcon />
-                </Rail>
+          {/* Harmonized Display Header with Subtle Diagonal Hatch Accent */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
+            <h2 className="font-display uppercase text-ink text-5xl sm:text-6xl leading-[0.92] tracking-[-0.015em]">
+              WORK EXPERIENCE
+            </h2>
 
-                {/* Content */}
-                <div className={`min-w-0 flex-1 ${last ? "pb-0" : "pb-9 sm:pb-10"}`}>
-                  <h3 className="font-display font-black text-base sm:text-lg md:text-xl text-ink uppercase tracking-tight leading-tight">
-                    {exp.company}
-                  </h3>
+            <div className="flex items-center gap-5">
+              <p className="text-xs sm:text-[13.5px] text-muted leading-relaxed max-w-sm">
+                Production mobile apps, full-stack platforms, and AWS cloud
+                systems shipped across freelance, contract, and enterprise
+                teams.
+              </p>
+              <div
+                aria-hidden="true"
+                className="hidden sm:block w-16 h-11 shrink-0 opacity-45"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(-45deg, rgba(17,17,17,0.45) 0px, rgba(17,17,17,0.45) 1px, transparent 1px, transparent 7px)",
+                }}
+              />
+            </div>
+          </div>
 
-                  <p className="text-xs sm:text-sm font-semibold text-ink mt-2 sm:mt-3">{exp.role}</p>
-                  {exp.project && (
-                    <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wide text-faint tabular mt-1.5 sm:mt-2">
-                      {exp.project}
-                    </p>
-                  )}
-                  <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wide text-faint tabular mt-1">
-                    {exp.period}
-                  </p>
+          {/* High-Impact Swiss Editorial Experience Cards (Unified System, Built for Employer Scanning) */}
+          <div className="space-y-6 sm:space-y-7">
+            {experiences.map((exp, idx) => {
+              const meta = ROLE_META[idx] ?? {
+                num: `0${idx + 1}`,
+                badge: "ROLE",
+                active: false,
+                metrics: [],
+              };
+              const isDark = meta.active;
 
-                  {/* Description */}
-                  <div className="mt-2.5 sm:mt-3 space-y-2 text-xs sm:text-sm text-muted leading-relaxed">
-                    {exp.bullets.map((b, j) => (
-                      <p key={j}>
-                        <span className="font-semibold text-ink">{b.lead}:</span> {b.text}
-                      </p>
-                    ))}
-                  </div>
-
-                  {/* Skills */}
-                  <SkillLine tags={exp.tags} />
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-14 sm:mt-20">
-        <SectionHeader eyebrow="Selected Work" title="Projects" count={String(projects.length).padStart(2, "0")} />
-      </div>
-
-      {/* Projects — LinkedIn-style list with connector rail */}
-      <div className="flex flex-col">
-        {projects.map((project, i) => {
-          const last = i === projects.length - 1;
-          return (
-            <article key={project.id} className="flex gap-3.5 sm:gap-5">
-              <Rail last={last}>
-                {project.logo ? (
-                  <Image src={project.logo} alt={project.title} fill className="object-contain p-1 sm:p-1.5" />
-                ) : project.repo ? (
-                  <RepoIcon />
-                ) : (
-                  <ServerIcon />
-                )}
-              </Rail>
-
-              {/* Content */}
-              <div className={`min-w-0 flex-1 ${last ? "pb-0" : "pb-12 sm:pb-14"}`}>
-                {/* Title */}
-                {project.repo ? (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-start gap-1.5 text-muted"
+              return (
+                <MotionReveal
+                  key={`${exp.company}-${exp.role}`}
+                  delay={idx * 0.06}
+                >
+                  <article
+                    className={`group relative overflow-hidden border transition-all duration-300 ${
+                      isDark
+                        ? "bg-[#0d0d0e] text-white border-black shadow-[0_20px_50px_rgba(17,17,17,0.16)]"
+                        : "bg-[#faf9f6] text-ink border-black/[0.07] shadow-[0_14px_34px_rgba(17,17,17,0.06)] hover:shadow-[0_18px_42px_rgba(17,17,17,0.1)] hover:border-black/[0.14]"
+                    }`}
                   >
-                    <h3 className="font-display font-black text-base sm:text-lg md:text-xl text-ink uppercase tracking-tight leading-tight group-hover:text-accent transition-colors">
-                      {project.title}
-                    </h3>
-                    <span className="mt-0.5 shrink-0 text-faint group-hover:text-accent transition-colors">
-                      <ArrowIcon size={13} />
+                    {/* Crisp Top Crimson Accent Bar on Active Role / Hover Spine on Past Roles */}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute top-0 left-0 bottom-0 w-1 transition-colors duration-300 ${
+                        isDark
+                          ? "bg-accent"
+                          : "bg-ink/10 group-hover:bg-accent"
+                      }`}
+                    />
+
+                    {/* Subtle Architectural Corner Index Watermark */}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none select-none absolute -right-3 -bottom-8 font-display text-[130px] sm:text-[165px] leading-none tracking-[-0.04em] ${
+                        isDark ? "text-white/[0.035]" : "text-ink/[0.03]"
+                      }`}
+                    >
+                      {meta.num}
                     </span>
-                  </a>
-                ) : (
-                  <h3 className="font-display font-black text-base sm:text-lg md:text-xl text-ink uppercase tracking-tight leading-tight">
-                    {project.title}
-                  </h3>
-                )}
 
-                {/* Subtitle — directly under the title */}
-                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wide text-faint tabular mt-1 sm:mt-1.5">
-                  {project.subtitle}
-                </p>
+                    <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
+                      {/* LEFT COLUMN (5 cols): Role Authority, Company & Recruiter Proof Metrics */}
+                      <div
+                        className={`lg:col-span-5 p-7 sm:p-9 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r ${
+                          isDark ? "border-white/10" : "border-black/[0.07]"
+                        }`}
+                      >
+                        <div>
+                          {/* Top Meta: Index + Period + Active/Role Badge */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                            <span
+                              className={`font-mono text-[10px] font-bold tracking-[0.18em] uppercase tabular ${
+                                isDark ? "text-white/55" : "text-faint"
+                              }`}
+                            >
+                              {meta.num} / {exp.period}
+                            </span>
 
-                {/* Role */}
-                <p className="text-xs sm:text-sm font-semibold text-ink mt-2 sm:mt-3">{project.role}</p>
-                {/* Context */}
-                {project.context && (
-                  <p className="text-xs sm:text-sm text-accent mt-1">{project.context}</p>
-                )}
-                {/* Date */}
-                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wide text-faint tabular mt-1.5 sm:mt-2">
-                  {project.year}
-                </p>
+                            <span
+                              className={`inline-flex items-center gap-1.5 font-mono text-[9.5px] font-bold tracking-[0.16em] uppercase px-2.5 py-1 ${
+                                isDark
+                                  ? "bg-accent text-white"
+                                  : "bg-ink/[0.06] text-ink/80"
+                              }`}
+                            >
+                              {isDark && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                              )}
+                              {meta.badge}
+                            </span>
+                          </div>
 
-                {/* Award */}
-                {project.award && (
-                  <div className="flex items-center gap-2 mt-3 sm:mt-4">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-accent">
-                      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-                    </svg>
-                    <span className="text-xs font-bold text-ink leading-snug">
-                      {project.award}
-                      {project.awardCategory && (
-                        <span className="text-muted font-normal"> · {project.awardCategory}</span>
+                          {/* Bold High-Impact Company Headline */}
+                          <h3
+                            className={`font-sans text-xl sm:text-2xl font-extrabold uppercase tracking-[0.02em] leading-[1.15] transition-colors ${
+                              isDark
+                                ? "text-white"
+                                : "text-ink group-hover:text-accent"
+                            }`}
+                          >
+                            {exp.company.toUpperCase()}
+                          </h3>
+
+                          <p
+                            className={`mt-2 text-sm sm:text-[15px] font-medium ${
+                              isDark ? "text-white/75" : "text-muted"
+                            }`}
+                          >
+                            {exp.role}
+                          </p>
+
+                          {/* Scannable 3-Column Employer Proof Metrics Strip */}
+                          {meta.metrics.length > 0 && (
+                            <div
+                              className={`mt-6 grid grid-cols-3 divide-x border-y py-4 ${
+                                isDark
+                                  ? "divide-white/10 border-white/10"
+                                  : "divide-black/[0.08] border-black/[0.08]"
+                              }`}
+                            >
+                              {meta.metrics.map((m, mIdx) => (
+                                <div
+                                  key={m.label}
+                                  className={mIdx === 0 ? "pr-3" : "px-3"}
+                                >
+                                  <span
+                                    className={`block font-display text-2xl sm:text-[28px] leading-none tracking-[-0.01em] tabular ${
+                                      mIdx === 0
+                                        ? "text-accent"
+                                        : isDark
+                                          ? "text-white"
+                                          : "text-ink"
+                                    }`}
+                                  >
+                                    {m.value}
+                                  </span>
+                                  <span
+                                    className={`mt-1.5 block font-mono text-[9px] uppercase tracking-[0.12em] leading-tight ${
+                                      isDark ? "text-white/50" : "text-faint"
+                                    }`}
+                                  >
+                                    {m.label}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Clean Tech Stack Footer (Slash-Separated) */}
+                        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9.5px] uppercase tracking-[0.09em]">
+                          {exp.tags.map((tag, tIdx) => (
+                            <span key={tag}>
+                              {tIdx > 0 && (
+                                <span
+                                  aria-hidden="true"
+                                  className={`mr-2 ${
+                                    isDark ? "text-accent/80" : "text-accent/65"
+                                  }`}
+                                >
+                                  /
+                                </span>
+                              )}
+                              <span
+                                className={
+                                  isDark ? "text-white/75" : "text-ink/75"
+                                }
+                              >
+                                {tag}
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* RIGHT COLUMN (7 cols): Crisp Scannable Impact Deliverables */}
+                      <div className="lg:col-span-7 p-7 sm:p-9 lg:p-10 flex flex-col justify-center">
+                        <span
+                          className={`font-mono text-[9.5px] font-semibold tracking-[0.2em] uppercase mb-5 ${
+                            isDark ? "text-white/45" : "text-faint"
+                          }`}
+                        >
+                          Key Impact &amp; Deliverables
+                        </span>
+
+                        <div
+                          className={`grid grid-cols-1 gap-x-8 gap-y-6 ${
+                            exp.bullets.length >= 4 ? "sm:grid-cols-2" : ""
+                          }`}
+                        >
+                          {exp.bullets.map((b, j) => (
+                            <div key={j} className="min-w-0">
+                              <h4
+                                className={`font-sans text-sm sm:text-[15px] font-bold tracking-tight mb-1.5 flex items-baseline gap-2 ${
+                                  isDark ? "text-white" : "text-ink"
+                                }`}
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="font-mono text-accent font-bold shrink-0"
+                                >
+                                  +
+                                </span>
+                                <span>{b.lead}</span>
+                              </h4>
+                              <p
+                                className={`pl-4 text-xs sm:text-[13.5px] leading-[1.72] ${
+                                  isDark ? "text-white/72" : "text-muted"
+                                }`}
+                              >
+                                {b.text}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </MotionReveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== 04 SELECTED PROJECTS (3×2 Editorial Poster Grid — Matching Tech Stack) ==================== */}
+      <section
+        id="projects"
+        className="relative z-10 border-b border-line scroll-mt-20"
+      >
+        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 py-16 sm:py-24">
+          {/* Top dot-leader header line matching 05 Technical Stack */}
+          <div className="flex items-center gap-4 mb-10 sm:mb-12">
+            <span className="font-mono text-[11px] tracking-[0.18em] text-faint tabular">
+              04
+            </span>
+            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-ink">
+              Selected Projects
+            </span>
+            <span
+              aria-hidden="true"
+              className="flex-1 border-b border-dotted border-ink/30"
+            />
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-faint tabular">
+              0{projects.length} FEATURED BUILDS
+            </span>
+          </div>
+
+          {/* Symmetric 3×2 Editorial Poster Grid: Title Cell + All 5 Projects */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            {/* CELL 1: Editorial Title Block (mirroring VOL. 05 in Technical Stack) */}
+            <MotionReveal className="flex flex-col items-center justify-center text-center py-10 px-6">
+              <span className="font-mono text-[11px] tracking-[0.32em] uppercase text-faint mb-5">
+                VOL. 04
+              </span>
+              <h2 className="font-display uppercase text-4xl sm:text-5xl leading-[1.06] tracking-[0.06em]">
+                <span className="block text-accent">SELECTED</span>
+                <span className="block text-ink/75">PROJECT</span>
+                <span className="block text-accent">ARCHIVE</span>
+              </h2>
+              <p className="mt-5 max-w-[240px] text-xs text-muted leading-relaxed">
+                Production mobile apps, open-source Flutter packages, and commercial systems.
+              </p>
+              <a
+                href="https://github.com/jDxve"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-6 inline-flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-ink hover:text-accent transition-colors"
+              >
+                <span>View All On GitHub</span>
+                <span className="transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
+              </a>
+            </MotionReveal>
+
+            {/* CELLS 2–6: All 5 Project Poster Cards */}
+            {projects.map((project, idx) => {
+              const cfg = PROJ_VARIANTS[project.id] ?? {
+                variant: "ribbon" as PosterVariant,
+                stamp: `0${idx + 1}`,
+              };
+
+              return (
+                <MotionReveal key={project.id} delay={idx * 0.05} className="h-full">
+                  <Tilt3DCard maxTilt={3.5} className="group h-full">
+                    <article className="relative h-full min-h-[340px] bg-[#faf9f6] border border-black/[0.06] p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-[0_14px_34px_rgba(17,17,17,0.07)] transition-shadow duration-300 group-hover:shadow-[0_20px_44px_rgba(17,17,17,0.11)]">
+                      {/* Matching Swiss-poster crimson graphic motifs */}
+                      {cfg.variant === "ribbon" && (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-0 right-7 w-7 h-16 bg-accent/90"
+                          />
+                          <DotMatrix className="absolute bottom-14 right-5" />
+                        </>
                       )}
-                    </span>
-                  </div>
-                )}
 
-                {/* Description */}
-                <div className="mt-3 sm:mt-4 space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-muted leading-relaxed">
-                  {project.bullets.map((b, j) => (
-                    <p key={j}>{b}</p>
-                  ))}
-                </div>
+                      {cfg.variant === "stamp" && (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-6 left-0 w-2 h-14 bg-accent"
+                          />
+                          <StampCircle
+                            text={cfg.stamp}
+                            className="absolute top-5 right-5"
+                          />
+                        </>
+                      )}
 
-                {/* Skills */}
-                <SkillLine tags={project.tags} />
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
+                      {cfg.variant === "circle" && (
+                        <>
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -top-10 -right-10 w-28 h-28 rounded-full bg-accent/90"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute bottom-14 right-6 font-mono text-xs font-bold text-accent"
+                          >
+                            ×
+                          </span>
+                        </>
+                      )}
+
+                      {cfg.variant === "rings" && (
+                        <>
+                          <ConcentricRings className="absolute -top-6 -right-6 w-28 h-28" />
+                          <DotMatrix className="absolute bottom-14 right-5" />
+                        </>
+                      )}
+
+                      {cfg.variant === "matrix" && (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-5 right-6 w-12 h-1.5 bg-accent"
+                          />
+                          <DotMatrix className="absolute top-10 right-5" />
+                        </>
+                      )}
+
+                      {/* Top Content */}
+                      <div className="relative z-10">
+                        {/* Container-free Logo / Minimal Icon + Index & Year */}
+                        <div className="flex items-center gap-3 mb-5">
+                          <div className="relative w-9 h-9 flex items-center justify-center shrink-0">
+                            {project.logo ? (
+                              <Image
+                                src={project.logo}
+                                alt={project.title}
+                                fill
+                                sizes="36px"
+                                className="object-contain"
+                              />
+                            ) : project.id === "01" ? (
+                              <MonitorSmartphone
+                                size={22}
+                                strokeWidth={1.7}
+                                className="text-ink"
+                              />
+                            ) : (
+                              <Database
+                                size={21}
+                                strokeWidth={1.7}
+                                className="text-ink"
+                              />
+                            )}
+                          </div>
+
+                          <div className="font-mono text-[9.5px] leading-tight tracking-[0.16em] uppercase text-faint tabular">
+                            <span className="block">0{idx + 1} / 0{projects.length}</span>
+                            <span className="block text-ink/70 mt-0.5">{project.year}</span>
+                          </div>
+                        </div>
+
+                        {/* Award / Status Micro Tag */}
+                        {project.award && (
+                          <div className="mb-2">
+                            <span className="inline-block font-mono text-[9px] font-bold tracking-[0.16em] uppercase text-ink bg-ink/8 px-2 py-0.5">
+                              1ST PLACE HACKATHON
+                            </span>
+                          </div>
+                        )}
+
+                        {/* Bold Spaced Crimson Editorial Title (Matching Tech Stack Cards) */}
+                        {project.repo ? (
+                          <a
+                            href={project.repo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block w-fit"
+                          >
+                            <h3 className="font-sans text-lg sm:text-[19px] font-extrabold uppercase tracking-[0.06em] text-accent leading-snug hover:underline underline-offset-4">
+                              {project.title}
+                            </h3>
+                          </a>
+                        ) : (
+                          <h3 className="font-sans text-lg sm:text-[19px] font-extrabold uppercase tracking-[0.06em] text-accent leading-snug">
+                            {project.title}
+                          </h3>
+                        )}
+
+                        <p className="mt-1 text-xs font-semibold text-ink/80">
+                          {project.subtitle}
+                        </p>
+
+                        {/* Clean Readable Project Summary */}
+                        <div className="mt-3.5 space-y-2 text-xs sm:text-[13px] leading-[1.65] text-muted">
+                          {project.bullets.map((b, j) => (
+                            <p key={j}>{b}</p>
+                          ))}
+                        </div>
+
+                        {/* Clean Slash-Separated Tech Stack */}
+                        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-faint">
+                          {project.tags.slice(0, 5).map((tag, tIdx) => (
+                            <span key={tag}>
+                              {tIdx > 0 && (
+                                <span aria-hidden="true" className="mr-2 text-accent/65">
+                                  /
+                                </span>
+                              )}
+                              <span className="text-ink/75">{tag}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Clean Poster Footer with Clear Tap Actions */}
+                      <div className="relative z-10 mt-6 pt-3.5 border-t border-line/60 flex items-center justify-between gap-2 font-mono text-[9.5px] tracking-[0.16em] uppercase">
+                        <span className="text-faint truncate">{project.role}</span>
+
+                        <div className="flex items-center gap-3 shrink-0">
+                          {project.article && (
+                            <a
+                              href={project.article}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-accent font-bold hover:underline underline-offset-2"
+                            >
+                              Press ↗
+                            </a>
+                          )}
+                          {project.repo ? (
+                            <a
+                              href={project.repo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-ink font-bold hover:text-accent transition-colors"
+                            >
+                              <span>GitHub</span>
+                              <ArrowUpRight size={13} strokeWidth={2.2} />
+                            </a>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-faint">
+                              <Lock size={11} strokeWidth={2} />
+                              Private
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  </Tilt3DCard>
+                </MotionReveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

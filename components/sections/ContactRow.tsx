@@ -11,27 +11,32 @@ type ContactLink = {
 };
 
 const ROW_CLASS =
-  "group flex flex-1 items-center gap-3.5 sm:gap-4 px-3 sm:px-5 md:px-6 py-3.5 sm:py-4 text-left w-full transition-colors";
+  "group flex flex-col justify-between gap-4 p-5 sm:p-6 text-left w-full hover:bg-raised/70 transition-colors cursor-pointer";
 
 function RowInner({ link }: { link: ContactLink }) {
   return (
     <>
-      <span className="flex items-center justify-center w-7 text-muted group-hover:text-accent transition-colors shrink-0">
-        <ContactIcon label={link.label} />
-      </span>
-      <div className="min-w-0 flex-1">
-        <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-faint block mb-0.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-faint">
           {link.tag}
         </span>
-        <span className="font-display font-black text-base text-ink uppercase tracking-tight group-hover:text-accent transition-colors">
-          {link.label}
+        <span className="text-muted group-hover:text-accent transition-colors">
+          <ContactIcon label={link.label} />
         </span>
       </div>
-      <div className="flex items-center gap-3 min-w-0">
-        <span className="hidden sm:block font-mono text-xs text-muted group-hover:text-accent transition-colors tabular truncate">
+
+      <div className="min-w-0">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-display text-xl text-ink uppercase tracking-tight group-hover:text-accent transition-colors">
+            {link.label}
+          </span>
+          <span className="font-mono text-xs text-accent group-hover:translate-x-1 transition-transform">
+            →
+          </span>
+        </div>
+        <span className="block mt-1 font-mono text-[11px] text-muted truncate tabular">
           {link.value}
         </span>
-        <span className="text-faint group-hover:text-accent transition-colors font-bold shrink-0">→</span>
       </div>
     </>
   );
@@ -40,7 +45,6 @@ function RowInner({ link }: { link: ContactLink }) {
 export default function ContactRow({ link }: { link: ContactLink }) {
   const open = useContactModal();
 
-  // Email opens the contact modal instead of a mailto: link.
   if (link.label === "Email") {
     return (
       <button type="button" onClick={open} className={ROW_CLASS}>

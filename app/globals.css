@@ -1,33 +1,34 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Design tokens — extracted from the existing light theme.
-   Single source of truth. No dark mode.
+   Swiss Editorial Minimalist Design Tokens
+   Warm stone paper · Deep editorial ink · Bold crimson accent
    ============================================================ */
 @theme inline {
-  /* Surfaces */
-  --color-surface: #ffffff;        /* page background */
-  --color-surface-footer: #f7f7f7; /* footer */
-  --color-raised: #ffffff;         /* panels, cards, chips */
+  /* Surfaces — clean warm editorial stone matching reference */
+  --color-surface: #ecebe6;        /* clean editorial stone */
+  --color-surface-alt: #e4e2dc;    /* subtle tonal shift */
+  --color-surface-footer: #e7e5df; /* footer bar */
+  --color-raised: #f4f3ef;         /* lifted cards & modals */
 
   /* Text */
-  --color-ink: #0d0d0d;            /* headings, strong text */
-  --color-muted: #525252;          /* body / secondary (neutral-600) */
-  --color-faint: #6b6b6b;          /* labels, dates, meta — readable on textured surface */
+  --color-ink: #111111;            /* deep editorial black */
+  --color-muted: #4a4a47;          /* body copy */
+  --color-faint: #74736e;          /* indices, labels, meta */
 
-  /* Borders (derived from ink) */
-  --color-line: rgba(13, 13, 13, 0.10);        /* default 1px dividers */
-  --color-line-strong: rgba(13, 13, 13, 0.20); /* interactive chips/tags */
+  /* Hairline Grid Borders */
+  --color-line: rgba(17, 17, 17, 0.13);
+  --color-line-strong: rgba(17, 17, 17, 0.28);
 
-  /* Accent — used sparingly */
-  --color-accent: #ff5500;
-  --color-accent-hover: #e84d00;
+  /* Editorial Crimson Accent */
+  --color-accent: #d91e18;
+  --color-accent-hover: #b61712;
 
-  /* Type */
-  --font-sans: var(--font-space-grotesk);
-  --font-display: var(--font-orbitron);
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
+  /* Typography */
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-script: var(--font-caveat), cursive;
 }
 
 body {
@@ -44,20 +45,33 @@ body {
   }
 }
 
-/* Tabular numbers everywhere numbers matter (dates, ids, counts) */
+/* Tabular numbers for indices, dates, coordinates */
 .font-mono,
 .tabular {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
 }
 
-/* Accent focus ring — the only place glow-adjacent styling is allowed */
+/* Editorial display tracking */
+.font-display {
+  letter-spacing: -0.01em;
+}
+
+/* 3D Perspective helpers */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Focus ring */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-/* Text fields use a border-based focus indicator (no outer outline/ring) */
 input:focus,
 input:focus-visible,
 textarea:focus,
@@ -70,7 +84,7 @@ textarea:focus-visible {
 /* Animated AI mascot */
 .bot {
   animation: bot-bob 3.4s ease-in-out infinite;
-  filter: drop-shadow(0 2px 3px rgba(13, 13, 13, 0.2));
+  filter: drop-shadow(0 2px 3px rgba(17, 17, 17, 0.2));
 }
 .bot-eye {
   transform-box: fill-box;
@@ -96,29 +110,30 @@ textarea:focus-visible {
   30% { transform: scale(1); }
   45% { transform: scale(1.14); }
 }
+
+/* Smooth editorial marquee */
+@keyframes editorial-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 28s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bot, .bot-eye, .bot-heart { animation: none; }
+  .bot, .bot-eye, .bot-heart, .animate-marquee { animation: none; }
 }
 
-/* Military-grade grain — noise texture over the light surface */
+/* Ultra-subtle clean surface finish (no muddy grain) */
 .noise-bg {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 45;
-  opacity: 0.2;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  display: none;
 }
 
-/* Scoped grain — same skin texture inside panels/cards */
 .noise-panel {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.18;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  display: none;
 }

@@ -1,22 +1,13 @@
 const GITHUB_USER = "jDxve";
 
-function GitHubIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-    </svg>
-  );
-}
-
 type Day = { date: string; count: number };
 
-// Dot size + tone per contribution level — ink scale, accent for the busiest days.
 const LEVELS = [
-  { size: 3, cls: "bg-ink/[0.08]" },
-  { size: 4, cls: "bg-ink/25" },
-  { size: 5, cls: "bg-ink/45" },
-  { size: 6.5, cls: "bg-ink/70" },
-  { size: 8, cls: "bg-accent" },
+  "bg-ink/[0.08]",
+  "bg-ink/28",
+  "bg-ink/52",
+  "bg-ink/80",
+  "bg-accent",
 ];
 
 function levelOf(count: number) {
@@ -27,7 +18,10 @@ function levelOf(count: number) {
   return 4;
 }
 
-async function getContributions(): Promise<{ total: number; days: Day[] } | null> {
+async function getContributions(): Promise<{
+  total: number;
+  days: Day[];
+} | null> {
   try {
     const res = await fetch(
       `https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`,
@@ -58,9 +52,12 @@ async function getRepoCount(): Promise<number | null> {
 }
 
 export default async function GithubSection() {
-  const [data, repoCount] = await Promise.all([getContributions(), getRepoCount()]);
+  const [data, repoCount] = await Promise.all([
+    getContributions(),
+    getRepoCount(),
+  ]);
 
-  // Pad the front so each column aligns to a weekday, GitHub-style.
+  // Full 52-week year fills the full page width edge-to-edge cleanly
   const cells: (Day | null)[] = [];
   if (data?.days.length) {
     const offset = new Date(data.days[0].date).getDay();
@@ -69,65 +66,73 @@ export default async function GithubSection() {
   }
 
   return (
-    <div id="github" className="scroll-mt-16">
-      {/* Header matching the achievement entry style */}
-      <div className="mb-6">
-        <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-faint block mb-4">
-          Open Source
-        </span>
+    <div id="github" className="w-full">
+      {/* Clean Seamless Header — Zero Divider Lines */}
+      <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
         <a
           href={`https://github.com/${GITHUB_USER}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-start gap-4 md:gap-5 border-b border-line pb-3"
+          className="group inline-flex items-center gap-2 text-ink hover:text-accent transition-colors"
         >
-          <div className="w-5 shrink-0 self-start mt-1 text-muted group-hover:text-accent transition-colors">
-            <GitHubIcon />
-          </div>
-          <span className="inline-flex items-start gap-2">
-            <h2 className="font-display font-black text-lg md:text-xl text-ink uppercase tracking-tight leading-none group-hover:text-accent transition-colors">
-              GitHub
-            </h2>
-            <span className="mt-0.5 shrink-0 text-faint group-hover:text-accent transition-colors">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17 17 7M9 7h8v8" />
-              </svg>
-            </span>
+          <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.2em]">
+            Open Source / GitHub
+          </span>
+          <span className="font-mono text-xs text-faint group-hover:text-accent transition-transform group-hover:translate-x-0.5">
+            ↗
           </span>
         </a>
+
+        <div className="flex flex-wrap items-center gap-4 font-mono text-[10.5px] uppercase tracking-[0.12em] tabular">
+          {data && (
+            <span className="text-ink font-semibold">
+              {data.total.toLocaleString()}{" "}
+              <span className="text-muted font-normal">commits / year</span>
+            </span>
+          )}
+          {repoCount !== null && (
+            <span className="text-ink font-semibold">
+              {repoCount}{" "}
+              <span className="text-muted font-normal">public repos</span>
+            </span>
+          )}
+          <div className="hidden sm:flex items-center gap-1.5 text-[9.5px] text-faint ml-2">
+            <span>Less</span>
+            {LEVELS.map((cls, idx) => (
+              <span key={idx} className={`w-2.5 h-2.5 rounded-[2px] ${cls}`} />
+            ))}
+            <span>More</span>
+          </div>
+        </div>
       </div>
 
-      {/* Contribution dot-matrix */}
-      {cells.length > 0 && (
-        <>
-          <div className="overflow-x-auto pb-1">
-            <div
-              className="grid grid-flow-col gap-[3px] w-max"
-              style={{ gridTemplateRows: "repeat(7, minmax(0, 1fr))" }}
-            >
-              {cells.map((day, i) => {
-                if (!day) return <span key={i} className="w-[9px] h-[9px]" />;
-                const lvl = LEVELS[levelOf(day.count)];
-                return (
-                  <span key={i} className="grid place-items-center w-[9px] h-[9px]">
-                    <span
-                      className={`rounded-full ${lvl.cls}`}
-                      style={{ width: lvl.size, height: lvl.size }}
-                    />
-                  </span>
-                );
-              })}
-            </div>
+      {/* Full-Width 52-Week Contribution Heatmap */}
+      {cells.length > 0 ? (
+        <div className="overflow-x-auto pb-1">
+          <div
+            className="grid grid-flow-col gap-[4px] w-full min-w-[680px]"
+            style={{
+              gridTemplateRows: "repeat(7, minmax(0, 1fr))",
+              gridAutoColumns: "minmax(10px, 1fr)",
+            }}
+          >
+            {cells.map((day, i) => {
+              if (!day) {
+                return <span key={i} className="aspect-square" />;
+              }
+              const lvlCls = LEVELS[levelOf(day.count)];
+              return (
+                <span
+                  key={i}
+                  title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
+                  className={`aspect-square rounded-[2.5px] ${lvlCls} transition-transform duration-150 hover:scale-125`}
+                />
+              );
+            })}
           </div>
-
-          <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-faint tabular">
-            {data!.total.toLocaleString()} contributions in the last year
-            {repoCount !== null && (
-              <span className="text-line-strong"> | </span>
-            )}
-            {repoCount !== null && `${repoCount} public repos`}
-          </p>
-        </>
+        </div>
+      ) : (
+        <p className="font-mono text-xs text-muted">github.com/{GITHUB_USER}</p>
       )}
     </div>
   );

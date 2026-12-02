@@ -91,7 +91,7 @@ export default function ResumePreviewModal({
               <span className="flex flex-col min-w-0 leading-tight">
                 <span className="text-sm font-bold text-ink truncate">{RESUME_NAME}</span>
                 <span className="font-mono text-[11px] text-faint">
-                  PDF preview{size ? ` · ${size}` : ""}
+                  PDF preview{size ? ` — ${size}` : ""}
                 </span>
               </span>
 

@@ -37,7 +37,7 @@ Location: Albay, Philippines
 Website: www.jdxve.dev
 Status: Open to work.
 Resume: A downloadable PDF resume/CV is available at /resume/RESUME.pdf
-About: Mobile & Full-Stack Developer focused on building custom mobile and web applications using Flutter, Kotlin, React, NestJS, and AWS, turning ideas and business requirements into practical software solutions.
+About: Mobile Developer specializing in Flutter and native Android (Kotlin, Jetpack Compose), building production apps with Clean Architecture, offline-first data layers, and real-time features. Experienced in shipping cross-platform apps for Android and iOS with automated CI/CD pipelines. Brings full-stack knowledge in NestJS, Node.js, PostgreSQL, React, and AWS, allowing end-to-end ownership of features from API design to the mobile UI.
 
 EDUCATION
 BS Information Technology, Cum Laude — Bicol University College of Science, Legazpi City, Philippines (2022–2026, graduated June 2026).

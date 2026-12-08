@@ -228,7 +228,7 @@ export default function AiChat() {
       {/* Panel */}
       <div
         aria-hidden={!open}
-        className={`fixed bottom-[74px] sm:bottom-24 right-3 sm:right-6 z-[110] w-[calc(100vw-1.5rem)] sm:w-[380px] max-w-[380px] h-[500px] max-h-[72vh] sm:max-h-[76vh] rounded-2xl sm:rounded-lg border border-line-strong bg-surface shadow-2xl flex flex-col overflow-hidden origin-bottom-right transition-all duration-300 ease-out ${
+        className={`fixed bottom-[74px] sm:bottom-24 right-3 sm:right-6 z-[110] w-[calc(100vw-1.5rem)] sm:w-[380px] max-w-[380px] h-[500px] max-h-[70dvh] sm:max-h-[76vh] rounded-2xl sm:rounded-lg border border-line-strong bg-surface shadow-2xl flex flex-col overflow-hidden origin-bottom-right transition-all duration-300 ease-out ${
           open
             ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
             : "opacity-0 scale-90 translate-y-3 pointer-events-none"
@@ -321,7 +321,7 @@ export default function AiChat() {
                 }}
                 placeholder="Ask A.V.E a question..."
                 style={{ border: "none", outline: "none", boxShadow: "none", background: "transparent" }}
-                className="flex-1 min-w-0 appearance-none text-sm text-ink placeholder:text-faint"
+                className="flex-1 min-w-0 appearance-none text-base sm:text-sm text-ink placeholder:text-faint"
               />
               <button
                 onClick={() => sendMessage(input)}

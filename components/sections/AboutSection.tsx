@@ -22,7 +22,7 @@ export default function AboutSection() {
                   </span>
                 </div>
 
-                <h2 className="font-display uppercase text-ink text-5xl sm:text-6xl leading-[0.92] tracking-[-0.015em]">
+                <h2 className="font-display uppercase text-ink text-4xl sm:text-5xl lg:text-6xl leading-[0.92] tracking-[-0.015em]">
                   MORE THAN CODE
                 </h2>
               </div>
@@ -46,14 +46,18 @@ export default function AboutSection() {
 
             {/* Right (7 cols): Bio + Side-by-Side Education & Recognition */}
             <div className="lg:col-span-7 flex flex-col gap-9">
-              <p className="text-base sm:text-lg lg:text-[19px] text-ink/85 leading-[1.68] font-normal">
+              <p className="text-[15px] sm:text-lg lg:text-[19px] text-ink/85 leading-[1.68] font-normal">
                 I&apos;m <strong className="font-semibold text-ink">John Dave B. Bañas</strong> — a
-                Mobile &amp; Full-Stack Developer specializing in cross-platform systems, modern
-                web, and resilient backend architecture. I build production-ready apps with{" "}
+                Mobile &amp; Full-Stack Developer specializing in{" "}
                 <strong className="font-semibold text-ink">
-                  Flutter, Kotlin Multiplatform (KMP), Next.js, and NestJS
+                  Flutter and native Android (Kotlin, Jetpack Compose)
                 </strong>
-                , focused on clean architecture, clean code, and scalable engineering.
+                , building production apps with Clean Architecture, offline-first data layers,
+                real-time features, and automated CI/CD pipelines. With full-stack expertise in{" "}
+                <strong className="font-semibold text-ink">
+                  NestJS, Node.js, PostgreSQL, React, and AWS
+                </strong>
+                , I take end-to-end ownership of features from API design to the mobile UI.
               </p>
 
               {/* Clean Side-by-Side Credentials — No Boxes, No Extra Lines */}
@@ -64,7 +68,7 @@ export default function AboutSection() {
                       Education
                     </span>
                     <span className="font-mono text-[10px] tracking-[0.14em] text-faint tabular">
-                      2022 — 2026
+                      Graduated June 2026
                     </span>
                   </div>
                   <h3 className="mt-2 font-sans text-base sm:text-lg font-semibold text-ink tracking-tight leading-snug">

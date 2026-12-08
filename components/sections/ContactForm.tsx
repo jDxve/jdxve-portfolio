@@ -5,7 +5,7 @@ import { useState } from "react";
 type Status = "idle" | "sending" | "success" | "error";
 
 const FIELD =
-  "w-full rounded-lg border-2 border-line bg-raised px-4 py-3 text-sm text-ink placeholder:text-faint transition-colors focus:border-accent";
+  "w-full rounded-lg border-2 border-line bg-raised px-4 py-3 text-base sm:text-sm text-ink placeholder:text-faint transition-colors focus:border-accent";
 const LABEL = "block text-[11px] font-bold uppercase tracking-[0.18em] text-faint mb-2";
 
 export default function ContactForm() {
@@ -122,7 +122,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-accent hover:bg-accent-hover text-white font-bold uppercase tracking-widest text-sm px-6 py-3.5 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 w-full sm:w-auto sm:self-start rounded-lg bg-accent hover:bg-accent-hover text-white font-bold uppercase tracking-widest text-sm px-6 py-3.5 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
       >
         {sending ? (
           <>

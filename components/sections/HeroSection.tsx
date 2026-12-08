@@ -41,9 +41,9 @@ export default function HeroSection() {
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative z-10 bg-surface overflow-hidden"
+      className="relative z-10 bg-surface border-b border-line md:border-b-0 overflow-hidden"
     >
-      <div className="relative max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 min-h-[540px] lg:h-[630px] flex flex-col justify-between pt-8 sm:pt-10 pb-12 lg:pb-14">
+      <div className="relative max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 min-h-[540px] lg:h-[630px] flex flex-col justify-between pt-8 sm:pt-10 pb-0 md:pb-12 lg:pb-14">
         {/* ================= RIGHT DEVELOPER 3D STAGE & PORTRAIT ================= */}
         <div className="hidden md:flex absolute right-[2%] lg:right-[4%] bottom-0 top-[1%] w-[450px] lg:w-[550px] items-end justify-center z-10 perspective-stage">
           {/* Clean Animated Developer Backdrop (Transparent Live Code + Minimal Tech Icons) */}
@@ -89,13 +89,13 @@ export default function HeroSection() {
 
         {/* ================= LEFT FOREGROUND LAYER ================= */}
         {/* Top Index & Availability Line */}
-        <div className="relative z-20 flex items-center gap-4 mb-4 sm:mb-6">
+        <div className="relative z-20 flex flex-wrap items-center gap-2.5 sm:gap-4 mb-4 sm:mb-6">
           <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-ink tabular">
             01 / 06
           </span>
-          <span className="w-12 sm:w-16 h-px bg-ink/40" aria-hidden="true" />
-          <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] uppercase text-muted">
-            <span className="relative flex h-2 w-2">
+          <span className="w-8 sm:w-16 h-px bg-ink/40" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.15em] sm:tracking-[0.18em] uppercase text-muted">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
@@ -118,7 +118,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display uppercase text-ink leading-[0.93] tracking-[-0.015em] text-[clamp(3.2rem,6.8vw,5.9rem)] select-none"
+            className="font-display uppercase text-ink leading-[0.93] tracking-[-0.015em] text-[clamp(2.5rem,11.5vw,5.9rem)] sm:text-[clamp(3.2rem,6.8vw,5.9rem)] select-none"
           >
             <span className="block">MOBILE &amp;</span>
             <span className="block">FULL-STACK</span>
@@ -133,11 +133,12 @@ export default function HeroSection() {
               delay: 0.12,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-5 max-w-[490px] text-sm sm:text-[15px] leading-[1.75] text-muted"
+            className="mt-4 sm:mt-5 max-w-[490px] text-sm sm:text-[15px] leading-[1.72] text-muted"
           >
-            Mobile &amp; Full-Stack Developer specializing in cross-platform
-            systems, modern web, and resilient backend architecture — focused on
-            clean code, clean architecture, and scalable production apps.
+            Mobile Developer specializing in Flutter and native Android (Kotlin,
+            Jetpack Compose), building production apps with Clean Architecture,
+            offline-first data layers, and real-time features — backed by
+            NestJS, PostgreSQL, React, and AWS.
           </motion.p>
 
           <motion.div
@@ -164,28 +165,28 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Mobile-only animated portrait stage with full backdrop, logos & typing text */}
-        <div className="md:hidden relative z-10 mt-8 mx-auto w-full max-w-[380px] h-[390px] flex items-end justify-center overflow-visible">
+        {/* Mobile-only animated portrait stage — cleanly grounded at the bottom edge */}
+        <div className="md:hidden relative z-10 mt-8 mx-auto w-full max-w-[350px] sm:max-w-[390px] h-[330px] sm:h-[370px] flex items-end justify-center overflow-visible">
           <DeveloperBackdrop3D parallaxX={bgX} parallaxY={bgY} />
 
-          {/* Handwritten typing accent on mobile */}
+          {/* Handwritten typing accent positioned cleanly in upper-right open space */}
           <motion.div
-            initial={{ opacity: 0, rotate: -8 }}
-            animate={{ opacity: 1, rotate: -6 }}
+            initial={{ opacity: 0, rotate: -6 }}
+            animate={{ opacity: 1, rotate: -5 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="pointer-events-none select-none absolute top-2 -right-3 z-20 scale-[0.76] origin-top-right"
+            className="pointer-events-none select-none absolute top-3 right-0 z-20 scale-[0.7] sm:scale-[0.78] origin-top-right bg-surface/65 backdrop-blur-[2px] px-1.5 py-0.5 rounded-sm"
           >
             <ScriptTypewriter />
           </motion.div>
 
-          <div className="relative z-10 w-[260px] h-[350px]">
+          <div className="relative z-10 w-[215px] sm:w-[245px] h-[295px] sm:h-[335px]">
             <Image
               src="/hero-portrait-v2.png"
               alt="John Dave B. Bañas — Mobile & Full-Stack Developer"
               fill
               priority
-              sizes="260px"
-              className="object-contain object-bottom drop-shadow-[0_16px_28px_rgba(17,17,17,0.2)]"
+              sizes="(max-width: 640px) 215px, 245px"
+              className="object-contain object-bottom drop-shadow-[0_16px_28px_rgba(17,17,17,0.18)]"
             />
           </div>
         </div>

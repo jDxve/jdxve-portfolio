@@ -30,13 +30,13 @@ const PANEL_THEMES: Record<string, PanelTheme> = {
     dotColor: "bg-accent",
     indexColor: "text-accent",
     footerLabel: "Mobile",
-    subtitle: "Cross-platform Flutter, KMP & native Android architecture.",
+    subtitle: "Cross-platform Flutter & native Android (Kotlin, Compose) architecture.",
     logos: [
       { src: "/logos/flutter-nobg.png", alt: "Flutter" },
       { src: "/logos/kotlin-nobg.png", alt: "Kotlin" },
     ],
   },
-  Backend: {
+  "Backend & Data": {
     id: "02",
     variant: "backend",
     bg: "bg-accent",
@@ -45,8 +45,8 @@ const PANEL_THEMES: Record<string, PanelTheme> = {
     itemColor: "text-white/95 hover:text-white",
     dotColor: "bg-white",
     indexColor: "text-white/80",
-    footerLabel: "Backend",
-    subtitle: "Production REST APIs, relational data & RBAC security.",
+    footerLabel: "Backend & Data",
+    subtitle: "Production REST APIs, relational & NoSQL databases, JWT & RBAC.",
     logos: [{ src: "/logos/nestjs-nobg.png", alt: "NestJS", invert: true }],
   },
   "Web & Integrations": {
@@ -62,7 +62,7 @@ const PANEL_THEMES: Record<string, PanelTheme> = {
     subtitle: "Modern Next.js web apps, sockets, maps & payment gateways.",
     logos: [{ src: "/logos/nextjs-nobg.png", alt: "Next.js" }],
   },
-  DevOps: {
+  "Cloud & DevOps": {
     id: "04",
     variant: "devops",
     bg: "bg-[#0d0d0e]",
@@ -71,8 +71,8 @@ const PANEL_THEMES: Record<string, PanelTheme> = {
     itemColor: "text-white/85 hover:text-white",
     dotColor: "bg-accent",
     indexColor: "text-white/55",
-    footerLabel: "Cloud & CI/CD",
-    subtitle: "AWS cloud infrastructure, Linux servers & automated OTA releases.",
+    footerLabel: "Cloud, CI/CD & Testing",
+    subtitle: "AWS cloud infrastructure, Linux servers, automated OTA & integration testing.",
     logos: [
       { src: "/logos/aws-nobg.png", alt: "AWS", invert: true },
       { src: "/logos/github-nobg.png", alt: "GitHub", invert: true },
@@ -92,7 +92,7 @@ export default function StackSection() {
           return (
             <MotionReveal key={cat.label} delay={idx * 0.06} className="h-full">
               <article
-                className={`group relative h-full min-h-[480px] lg:min-h-[550px] ${theme.bg} px-7 sm:px-8 lg:px-9 py-10 sm:py-12 flex flex-col justify-between overflow-hidden`}
+                className={`group relative h-full min-h-0 sm:min-h-[480px] lg:min-h-[550px] ${theme.bg} px-5 sm:px-8 lg:px-9 py-8 sm:py-12 flex flex-col justify-between overflow-hidden`}
               >
                 {/* Domain-Specific Architectural Engineering Backdrop */}
                 <StackBackdropArt variant={theme.variant} />
@@ -150,8 +150,8 @@ export default function StackSection() {
                     {theme.subtitle}
                   </p>
 
-                  {/* Clean Vertical Easy-to-Read Skill List */}
-                  <ul className="mt-7 space-y-2">
+                  {/* Clean Vertical Easy-to-Read Skill List (2-col on mobile for compact scanning) */}
+                  <ul className="mt-6 sm:mt-7 grid grid-cols-2 sm:block gap-x-4 gap-y-2 sm:space-y-2">
                     {cat.items.map((item) => (
                       <li
                         key={item}
@@ -193,7 +193,7 @@ export default function StackSection() {
             CLEAN CODE. CLEAN ARCHITECTURE.{" "}
             <span className="text-accent">ALWAYS.</span>
           </p>
-          <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-faint flex items-center">
+          <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-faint flex flex-wrap items-center gap-y-1">
             <span>MOBILE</span>
             <span className="text-accent/75 mx-2 font-bold">/</span>
             <span>BACKEND</span>

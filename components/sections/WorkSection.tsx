@@ -21,12 +21,12 @@ type RoleImpactMeta = {
 const ROLE_META: RoleImpactMeta[] = [
   {
     num: "01",
-    badge: "CURRENT / SOLE DEVELOPER",
+    badge: "CURRENT / REMOTE",
     active: true,
     metrics: [
-      { value: "100%", label: "Solo Ownership" },
+      { value: "REMOTE", label: "Self-Employed" },
       { value: "AWS", label: "S3 / EC2 / SES" },
-      { value: "US", label: "Under UAT" },
+      { value: "US", label: "Social Platform" },
     ],
   },
   {
@@ -34,9 +34,9 @@ const ROLE_META: RoleImpactMeta[] = [
     badge: "CONTRACT / ENTERPRISE",
     active: false,
     metrics: [
-      { value: "100+", label: "Daily Retail Staff" },
-      { value: "10+", label: "Store Locations" },
-      { value: "OTA", label: "Automated CI/CD" },
+      { value: "WMS", label: "Android & Web" },
+      { value: "OTA", label: "GitHub Actions" },
+      { value: "SQLITE", label: "Offline-First" },
     ],
   },
   {
@@ -113,25 +113,27 @@ export default function WorkSection() {
       >
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 py-16 sm:py-24">
           {/* Top dot-leader line matching 04 Selected Projects */}
-          <div className="flex items-center gap-4 mb-8 sm:mb-10">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-faint tabular">
-              03
-            </span>
-            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-ink">
-              Work Experience
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 mb-8 sm:mb-10">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <span className="font-mono text-[11px] tracking-[0.18em] text-faint tabular">
+                03
+              </span>
+              <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-ink">
+                Work Experience
+              </span>
+            </div>
             <span
               aria-hidden="true"
-              className="flex-1 border-b border-dotted border-ink/30"
+              className="hidden sm:block flex-1 border-b border-dotted border-ink/30"
             />
-            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-faint tabular">
+            <span className="font-mono text-[10px] tracking-[0.16em] sm:tracking-[0.2em] uppercase text-faint tabular">
               2026 — PRESENT / 0{experiences.length} ROLES
             </span>
           </div>
 
           {/* Harmonized Display Header with Subtle Diagonal Hatch Accent */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
-            <h2 className="font-display uppercase text-ink text-5xl sm:text-6xl leading-[0.92] tracking-[-0.015em]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
+            <h2 className="font-display uppercase text-ink text-4xl sm:text-5xl lg:text-6xl leading-[0.92] tracking-[-0.015em]">
               WORK EXPERIENCE
             </h2>
 
@@ -188,7 +190,7 @@ export default function WorkSection() {
                     {/* Subtle Architectural Corner Index Watermark */}
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none select-none absolute -right-3 -bottom-8 font-display text-[130px] sm:text-[165px] leading-none tracking-[-0.04em] ${
+                      className={`pointer-events-none select-none absolute -right-2 -bottom-6 sm:-right-3 sm:-bottom-8 font-display text-[100px] sm:text-[165px] leading-none tracking-[-0.04em] ${
                         isDark ? "text-white/[0.035]" : "text-ink/[0.03]"
                       }`}
                     >
@@ -198,7 +200,7 @@ export default function WorkSection() {
                     <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
                       {/* LEFT COLUMN (5 cols): Role Authority, Company & Recruiter Proof Metrics */}
                       <div
-                        className={`lg:col-span-5 p-7 sm:p-9 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r ${
+                        className={`lg:col-span-5 p-5 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r ${
                           isDark ? "border-white/10" : "border-black/[0.07]"
                         }`}
                       >
@@ -258,10 +260,10 @@ export default function WorkSection() {
                               {meta.metrics.map((m, mIdx) => (
                                 <div
                                   key={m.label}
-                                  className={mIdx === 0 ? "pr-3" : "px-3"}
+                                  className={mIdx === 0 ? "pr-2 sm:pr-3" : "px-2 sm:px-3"}
                                 >
                                   <span
-                                    className={`block font-display text-2xl sm:text-[28px] leading-none tracking-[-0.01em] tabular ${
+                                    className={`block font-display text-lg sm:text-2xl md:text-[28px] leading-none tracking-[-0.01em] tabular ${
                                       mIdx === 0
                                         ? "text-accent"
                                         : isDark
@@ -272,7 +274,7 @@ export default function WorkSection() {
                                     {m.value}
                                   </span>
                                   <span
-                                    className={`mt-1.5 block font-mono text-[9px] uppercase tracking-[0.12em] leading-tight ${
+                                    className={`mt-1.5 block font-mono text-[8.5px] sm:text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.12em] leading-tight ${
                                       isDark ? "text-white/50" : "text-faint"
                                     }`}
                                   >
@@ -311,7 +313,7 @@ export default function WorkSection() {
                       </div>
 
                       {/* RIGHT COLUMN (7 cols): Crisp Scannable Impact Deliverables */}
-                      <div className="lg:col-span-7 p-7 sm:p-9 lg:p-10 flex flex-col justify-center">
+                      <div className="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-center">
                         <span
                           className={`font-mono text-[9.5px] font-semibold tracking-[0.2em] uppercase mb-5 ${
                             isDark ? "text-white/45" : "text-faint"
@@ -367,18 +369,20 @@ export default function WorkSection() {
       >
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 py-16 sm:py-24">
           {/* Top dot-leader header line matching 05 Technical Stack */}
-          <div className="flex items-center gap-4 mb-10 sm:mb-12">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-faint tabular">
-              04
-            </span>
-            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-ink">
-              Selected Projects
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 mb-8 sm:mb-12">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <span className="font-mono text-[11px] tracking-[0.18em] text-faint tabular">
+                04
+              </span>
+              <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-ink">
+                Selected Projects
+              </span>
+            </div>
             <span
               aria-hidden="true"
-              className="flex-1 border-b border-dotted border-ink/30"
+              className="hidden sm:block flex-1 border-b border-dotted border-ink/30"
             />
-            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-faint tabular">
+            <span className="font-mono text-[10px] tracking-[0.16em] sm:tracking-[0.2em] uppercase text-faint tabular">
               0{projects.length} FEATURED BUILDS
             </span>
           </div>
@@ -421,7 +425,7 @@ export default function WorkSection() {
               return (
                 <MotionReveal key={project.id} delay={idx * 0.05} className="h-full">
                   <Tilt3DCard maxTilt={3.5} className="group h-full">
-                    <article className="relative h-full min-h-[340px] bg-[#faf9f6] border border-black/[0.06] p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-[0_14px_34px_rgba(17,17,17,0.07)] transition-shadow duration-300 group-hover:shadow-[0_20px_44px_rgba(17,17,17,0.11)]">
+                    <article className="relative h-full min-h-[300px] sm:min-h-[340px] bg-[#faf9f6] border border-black/[0.06] p-5 sm:p-7 flex flex-col justify-between overflow-hidden shadow-[0_14px_34px_rgba(17,17,17,0.07)] transition-shadow duration-300 group-hover:shadow-[0_20px_44px_rgba(17,17,17,0.11)]">
                       {/* Matching Swiss-poster crimson graphic motifs */}
                       {cfg.variant === "ribbon" && (
                         <>

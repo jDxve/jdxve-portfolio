@@ -29,7 +29,7 @@ export default function ContactSection() {
             {/* LEFT (5 cols): Editorial CTA */}
             <MotionReveal className="lg:col-span-5">
               <div className="flex items-start gap-4 sm:gap-5">
-                <h2 className="font-display uppercase text-ink leading-[0.9] tracking-[-0.02em] text-[clamp(3.2rem,7.2vw,6.2rem)]">
+                <h2 className="font-display uppercase text-ink leading-[0.9] tracking-[-0.02em] text-[clamp(2.6rem,11.5vw,6.2rem)] sm:text-[clamp(3.2rem,7.2vw,6.2rem)]">
                   LET&apos;S
                   <br />
                   BUILD
@@ -101,7 +101,7 @@ export default function ContactSection() {
         {/* Hairline 4-Column Direct Contact Strip */}
         <div className="border-t border-line bg-surface/95 relative z-10">
           <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line border-x border-line">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-line [&>*]:border-r [&>*]:border-b lg:[&>*]:border-b-0 [&>*]:border-line">
               {contactLinks.map((link) => (
                 <ContactRow key={link.label} link={link} />
               ))}

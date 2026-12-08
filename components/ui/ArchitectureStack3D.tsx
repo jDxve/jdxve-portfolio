@@ -7,7 +7,7 @@ const LAYERS = [
   {
     id: "01",
     label: "CLIENT",
-    tech: "FLUTTER / KMP / NEXT.JS",
+    tech: "FLUTTER / KOTLIN / NEXT.JS",
     baseY: -34,
     hoverY: -48,
     dark: true,
@@ -49,7 +49,7 @@ export default function ArchitectureStack3D() {
       aria-label="Interactive 3D Clean Architecture stack visualization"
     >
       {/* Left: 3D Isometric Levitating Planes */}
-      <div className="relative w-[164px] h-[156px] flex items-center justify-center shrink-0">
+      <div className="relative w-[124px] sm:w-[164px] h-[156px] flex items-center justify-center shrink-0 scale-[0.82] sm:scale-100 origin-left">
         {/* Soft floor shadow */}
         <motion.div
           animate={{
@@ -157,7 +157,7 @@ export default function ArchitectureStack3D() {
       </div>
 
       {/* Right: Clean Synchronized Layer Callouts */}
-      <div className="flex flex-col justify-center gap-4 pl-3 sm:pl-5">
+      <div className="flex flex-col justify-center gap-3.5 sm:gap-4 pl-2 sm:pl-5 min-w-0">
         {LAYERS.map((layer) => (
           <motion.div
             key={layer.id}
